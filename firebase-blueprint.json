@@ -1,0 +1,33 @@
+{
+  "projectId": "cekay-322611",
+  "firestoreDatabaseId": "android-workflow-demo-db",
+  "entities": {
+    "UserDevice": {
+      "path": "/users/{userId}",
+      "description": "Authenticated developer device metadata for the signed-in owner (no PII).",
+      "fields": {
+        "uid": { "type": "string", "required": true, "immutable": true, "maxLength": 128 },
+        "displayName": { "type": "string", "required": true, "maxLength": 100 },
+        "deviceModel": { "type": "string", "required": true, "maxLength": 120 },
+        "appVersion": { "type": "string", "required": true, "maxLength": 32 },
+        "updatedAt": { "type": "timestamp", "required": true }
+      }
+    },
+    "DebugLog": {
+      "path": "/users/{userId}/debug_logs/{logId}",
+      "description": "Append-only mobile telemetry and crash logs owned strictly by userId and readable from Cloud VM via Admin credentials.",
+      "fields": {
+        "ownerId": { "type": "string", "required": true, "immutable": true, "maxLength": 128 },
+        "level": { "type": "string", "required": true, "immutable": true, "enum": ["INFO", "WARN", "ERROR", "CRASH"] },
+        "tag": { "type": "string", "required": true, "immutable": true, "maxLength": 64 },
+        "message": { "type": "string", "required": true, "immutable": true, "maxLength": 4000 },
+        "stackTrace": { "type": "string", "required": false, "immutable": true, "maxLength": 16000 },
+        "appVersion": { "type": "string", "required": true, "immutable": true, "maxLength": 32 },
+        "versionCode": { "type": "int", "required": true, "immutable": true },
+        "deviceModel": { "type": "string", "required": true, "immutable": true, "maxLength": 120 },
+        "androidSdk": { "type": "int", "required": true, "immutable": true },
+        "createdAt": { "type": "timestamp", "required": true, "immutable": true }
+      }
+    }
+  }
+}
