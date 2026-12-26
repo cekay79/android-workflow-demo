@@ -1,0 +1,10 @@
+{
+  "versionCode": 2,
+  "versionName": "0.1.1",
+  "title": "Build #2 (v0.1.1)",
+  "notes": "Build #2 (v0.1.1) mit rotiertem, SHA-1-gesperrtem Firebase-Android-Key.",
+  "apkFileName": "agy-workflow-demo.apk",
+  "apkSizeBytes": 2467313,
+  "apkDownloadUrl": "https://github.com/cekay79/android-workflow-demo/raw/ota/agy-workflow-demo.apk",
+  "publishedAt": "2026-12-26T13:05:59Z"
+}
